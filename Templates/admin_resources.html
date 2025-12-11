@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Management - Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .sidebar {
+            height: 100vh;
+            background: #1e1e2d;
+            color: #fff;
+        }
+        .sidebar a {
+            color: #bfbfbf;
+            padding: 12px;
+            display: block;
+            text-decoration: none;
+        }
+        .sidebar a:hover, .sidebar .active {
+            background: #34344a;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    <div class="sidebar p-3">
+        <h4 class="text-center mb-4">Admin Panel</h4>
+
+        <a href="#"><i class="fa fa-home me-2"></i> Dashboard</a>
+        <a href="#"><i class="fa fa-calendar me-2"></i> Manage Events</a>
+        <a href="#"><i class="fa fa-building me-2"></i> Venue</a>
+        <a href="#" class="active"><i class="fa fa-cogs me-2"></i> Resources</a>
+        <a href="#"><i class="fa fa-users me-2"></i> Users</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-grow-1 p-4">
+        <h2 class="fw-bold mb-4">Resource Allocation</h2>
+
+        <!-- Add Resource Form -->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                Add New Resource
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Resource Name</label>
+                            <input type="text" class="form-control" name="resource_name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Total Quantity</label>
+                            <input type="number" class="form-control" name="total_quantity" required>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success mt-2"><i class="fa fa-plus"></i> Add Resource</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Resource List -->
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                All Resources
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Resource</th>
+                            <th>Total Quantity</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for resource in resources %}
+                        <tr>
+                            <td>{{ resource.name }}</td>
+                            <td>{{ resource.total_quantity }}</td>
+                            <td>
+                                <a href="{% url 'edit_resource' resource.id %}" class="btn btn-warning btn-sm">
+                                    <i class="fa fa-edit"></i> Edit
+                                </a>
+                                <a href="{% url 'delete_resource' resource.id %}" 
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Delete this resource?');">
+                                    <i class="fa fa-trash"></i> Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3" class="text-center">No resources found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Resource Allocations -->
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                Resource Allocation Overview
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Event</th>
+                            <th>Resource</th>
+                            <th>Quantity</th>
+                            <th>Allocated By</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for allocation in allocations %}
+                        <tr>
+                            <td>{{ allocation.event.event_name }}</td>
+                            <td>{{ allocation.resource.name }}</td>
+                            <td>{{ allocation.quantity }}</td>
+                            <td>{{ allocation.allocated_by.username }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center">No allocations yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

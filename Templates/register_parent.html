@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Parent Registration - Event System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <i class="fas fa-users text-primary" style="font-size: 3rem;"></i>
+                    <h2 class="fw-bold mt-2">Parent Registration</h2>
+                    <p class="text-muted">Create your parent account</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Username</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Phone</label>
+                        <input type="text" name="phone" class="form-control" required>
+                    </div>
+
+                    <hr class="my-4">
+                    <h5 class="text-center mb-3 fw-bold text-secondary">Link Student</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Select Student</label>
+                        <select name="student" class="form-select" required>
+                            <option value="" selected disabled>-- Select Your Child --</option>
+                            {% for student in students %}
+                            <option value="{{ student.id }}">{{ student.user.username }} ({{ student.admission_no }})
+                            </option>
+                            {% empty %}
+                            <option disabled>No students found</option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">Ensure your child is registered first.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Relationship</label>
+                        <select name="relationship" class="form-select" required>
+                            <option value="" disabled selected>-- Select Relationship --</option>
+                            <option value="Father">Father</option>
+                            <option value="Mother">Mother</option>
+                            <option value="Guardian">Guardian</option>
+                        </select>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold">Register</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <p class="text-muted small">Already have an account? <a href="{% url 'login' %}"
+                            class="fw-bold">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

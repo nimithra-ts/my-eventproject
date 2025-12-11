@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Schedule - Event System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #343a40;
+            color: #fff;
+        }
+        .sidebar .nav-link {
+            color: #adb5bd;
+        }
+        .sidebar .nav-link.active, .sidebar .nav-link:hover {
+            color: #fff;
+            background-color: #495057;
+        }
+        .content {
+            flex-grow: 1;
+            padding: 20px;
+        }
+        table th, table td {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column p-3">
+        <div class="mb-4">
+            <h3 class="fw-bold fs-4"><i class="bi bi-calendar-event me-2"></i> Event System</h3>
+        </div>
+        <nav class="nav flex-column flex-grow-1">
+            <a class="nav-link" href="#">
+                <i class="bi bi-house-door-fill"></i> Dashboard
+            </a>
+            <a class="nav-link" href="{% url 'browse' %}">
+                <i class="bi bi-people-fill"></i> Browse Events
+            </a>
+            <a class="nav-link active" href="#">
+                <i class="bi bi-calendar-check-fill"></i> My Schedules
+            </a>
+            <a class="nav-link" href="{% url 'student_feedback' %}">
+                <i class="bi bi-chat-dots-fill"></i> Give Feedback
+            </a>
+            <a class="nav-link" href="#">
+                <i class="bi bi-bell-fill"></i> Notifications
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <h2 class="mb-4">My Schedules</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover bg-white">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Event Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Venue</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for schedule in schedules %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ schedule.event_name }}</td>
+                        <td>{{ schedule.event_date|date:"d M Y" }}</td>
+                        <td>{{ schedule.event_time|time:"H:i" }}</td>
+                        <td>{{ schedule.venue }}</td>
+                        <td>
+                            {% if schedule.status == 'confirmed' %}
+                                <span class="badge bg-success">Confirmed</span>
+                            {% elif schedule.status == 'pending' %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% else %}
+                                <span class="badge bg-danger">Cancelled</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">No schedules available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

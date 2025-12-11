@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Venue Allocation - Admin{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Admin Sidebar -->
+    <div class="col-md-3 d-none d-md-block">
+        <div class="list-group shadow-sm border-0 rounded-4">
+            <a href="{% url 'admin_dashboard' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-tachometer-alt me-2"></i> Admin Panel
+            </a>
+            <a href="{% url 'admin_manage' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-calendar-alt me-2"></i> Manage Events
+            </a>
+            <a href="{% url 'venue_allocation' %}" class="list-group-item list-group-item-action active fw-bold"
+                style="background-color: #1e1e2d; border-color: #1e1e2d;">
+                <i class="fas fa-building me-2"></i> Venues
+            </a>
+            <a href="{% url 'resource_allocation' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-cogs me-2"></i> Resources
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-9">
+        <h2 class="fw-bold mb-4 text-dark">Venue Allocation</h2>
+
+        <div class="row g-4">
+            <!-- Add Venue Form -->
+            <div class="col-md-12">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-header bg-primary text-white border-bottom-0 py-3 px-4 rounded-top-4">
+                        <h5 class="mb-0 fw-bold"><i class="fas fa-plus me-2"></i>Add New Venue</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold small">Venue Name</label>
+                                    <input type="text" class="form-control" name="venue_name" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold small">Capacity</label>
+                                    <input type="number" class="form-control" name="capacity" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold small">Location</label>
+                                    <input type="text" class="form-control" name="location" required>
+                                </div>
+                                <div class="col-12 text-end mt-4">
+                                    <button class="btn btn-success px-4 fw-bold">Add Venue</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Venue List -->
+            <div class="col-md-12">
+                <div class="card shadow-sm border-0 rounded-4 h-100">
+                    <div class="card-header bg-white border-bottom-0 py-3 px-4">
+                        <h5 class="fw-bold mb-0 text-dark">All Venues</h5>
+                    </div>
+                    <div class="card-body px-4 pb-4">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Venue Name</th>
+                                        <th>Capacity</th>
+                                        <th>Location</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for venue in venues %}
+                                    <tr>
+                                        <td class="fw-bold">{{ venue.name }}</td>
+                                        <td>{{ venue.capacity }}</td>
+                                        <td>{{ venue.location }}</td>
+                                        <td>
+                                            <a href="{% url 'edit_venue' venue.id %}"
+                                                class="btn btn-outline-warning btn-sm" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="{% url 'delete_venue' venue.id %}"
+                                                class="btn btn-outline-danger btn-sm"
+                                                onclick="return confirm('Delete this venue?');" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="4" class="text-center py-4 text-muted">No venues found.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

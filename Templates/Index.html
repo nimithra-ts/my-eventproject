@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome - Event Facilitation System{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Override body background just for this page if needed, or stick to base styles. 
+       Let's use a nice hero section style instead of full body gradient to play nice with base template. 
+    */
+    .hero-section {
+        background: linear-gradient(to bottom right, #2e7d32, #66bb6a);
+        color: white;
+        padding: 5rem 0;
+        border-radius: 15px;
+        margin-bottom: 3rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .role-card {
+        background: white;
+        color: #333;
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+        transition: .3s;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        height: 100%;
+        border: 1px solid #eee;
+        cursor: pointer;
+    }
+
+    .role-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        border-color: #2e7d32;
+    }
+
+    .role-icon {
+        font-size: 45px;
+        margin-bottom: 15px;
+        color: #2e7d32;
+    }
+
+    a.text-decoration-none {
+        color: inherit;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">Manage Your Campus Events Easily</h1>
+        <p class="lead mb-4">Choose your role to register and access your dashboard</p>
+        {% if not user.is_authenticated %}
+        <a href="{% url 'login' %}" class="btn btn-light btn-lg text-success fw-bold px-5">Get Started</a>
+        {% else %}
+        <a href="{% url 'browse' %}" class="btn btn-light btn-lg text-success fw-bold px-5">View Events</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- ROLE SELECTION -->
+<div class="row justify-content-center">
+    <div class="col-12 text-center mb-4">
+        <h2 class="fw-bold text-secondary">Register as New User</h2>
+    </div>
+
+    <!-- Student -->
+    <div class="col-md-4 mb-4">
+        <a href="{% url 'register_student' %}" class="text-decoration-none">
+            <div class="role-card">
+                <i class="fas fa-user-graduate role-icon"></i>
+                <h4>Student</h4>
+                <p class="small text-muted">Register & participate in campus events</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Teacher -->
+    <div class="col-md-4 mb-4">
+        <a href="{% url 'register_teacher' %}" class="text-decoration-none">
+            <div class="role-card">
+                <i class="fas fa-chalkboard-teacher role-icon"></i>
+                <h4>Teacher</h4>
+                <p class="small text-muted">Create, manage & monitor events</p>
+            </div>
+        </a>
+    </div>
+
+    <!-- Parent -->
+    <div class="col-md-4 mb-4">
+        <a href="{% url 'register_parent' %}" class="text-decoration-none">
+            <div class="role-card">
+                <i class="fas fa-users role-icon"></i>
+                <h4>Parent</h4>
+                <p class="small text-muted">Track student event performance</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+{% endblock %}

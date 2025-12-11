@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard - Event System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- SIDEBAR -->
+    <div class="col-md-3 d-none d-md-block">
+        <div class="list-group shadow-sm border-0 rounded-4">
+            <a href="#" class="list-group-item list-group-item-action active fw-bold"
+                style="background-color: #2e7d32; border-color: #2e7d32;">
+                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+            </a>
+            <a href="{% url 'browse' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-search me-2"></i> Browse Events
+            </a>
+            <a href="{% url 'my_reg' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-calendar-check me-2"></i> My Registrations
+            </a>
+            <a href="{% url 'student_feedback' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-comment-dots me-2"></i> Give Feedback
+            </a>
+            <!-- <a href="#" class="list-group-item list-group-item-action">
+                <i class="fas fa-bell me-2"></i> Notifications
+            </a> -->
+        </div>
+
+        <div class="card mt-4 shadow-sm border-0 rounded-4">
+            <div class="card-body text-center">
+                <h5 class="fw-bold text-success">Quick Stats</h5>
+                <hr>
+                <p class="mb-1 text-muted">Events Joined</p>
+                <h3 class="fw-bold">12</h3>
+                <p class="mb-1 text-muted mt-3">Upcoming</p>
+                <h3 class="fw-bold text-primary">5</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="col-md-9">
+
+        <!-- Welcome Section -->
+        <div class="p-4 mb-4 rounded-4 text-white shadow"
+            style="background: linear-gradient(135deg, #1e5631 0%, #4ade80 100%);">
+            <h2 class="fw-bold">Welcome, {{ user.username }}!</h2>
+            <p class="mb-0 opacity-75">Discover and register for exciting events happening at your institution.</p>
+        </div>
+
+        <!-- Registered Events Section -->
+        <!-- <div class="card shadow-sm border-0 rounded-4 mb-4">
+            <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+                <h5 class="fw-bold mb-0">Upcoming Events</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                   
+                </div>
+            </div>
+        </div> -->
+
+        <!-- Action Cards -->
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-search text-success mb-3" style="font-size: 3rem;"></i>
+                        <h4>Browse Events</h4>
+                        <p class="text-muted small">Find workshops, seminars, and club activities to join.</p>
+                        <a href="{% url 'browse' %}"
+                            class="btn btn-outline-success fw-bold rounded-pill px-4">Explore</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-clipboard-list text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h4>My Registrations</h4>
+                        <p class="text-muted small">View your schedule and manage your event participation.</p>
+                        <a href="{% url 'my_reg' %}" class="btn btn-outline-primary fw-bold rounded-pill px-4">View My
+                            Events</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-comment-alt text-warning mb-3" style="font-size: 3rem;"></i>
+                        <h4>Give Feedback</h4>
+                        <p class="text-muted small">Rate events you have attended and let us know your thoughts.</p>
+                        <a href="{% url 'student_feedback' %}"
+                            class="btn btn-outline-warning fw-bold rounded-pill px-4">Rate Events</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

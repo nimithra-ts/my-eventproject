@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Event Facilitation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body.login-page {
+            background: #f5f7fa;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+        }
+        .login-left {
+            background: linear-gradient(135deg, #0052cc, #2a75ff);
+            color: white;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-branding .branding-content {
+            text-align: center;
+            max-width: 400px;
+        }
+        .brand-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+        .brand-title {
+            font-size: 36px;
+            font-weight: 700;
+        }
+        .brand-subtitle {
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        .feature-list {
+            text-align: left;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .feature-item i {
+            color: #00ffb2;
+            margin-right: 10px;
+        }
+        .login-right {
+            background: white;
+            padding: 0 30px;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.1);
+        }
+        .login-title {
+            font-weight: 700;
+            font-size: 32px;
+        }
+        .input-group-text {
+            background-color: #f1f1f1;
+            border-right: none;
+        }
+        .form-control {
+            border-left: none;
+        }
+        .form-control:focus {
+            border-color: #2a75ff;
+            box-shadow: none;
+        }
+        .form-select:focus {
+            border-color: #2a75ff;
+            box-shadow: none;
+        }
+        .btn-primary {
+            background: #0052cc;
+            border: none;
+            padding: 12px 0;
+            font-size: 18px;
+            border-radius: 8px;
+        }
+        .btn-primary:hover {
+            background: #003d9c;
+        }
+        a {
+            color: #0052cc;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .login-left {
+                display: none;
+            }
+            .login-right {
+                padding: 20px;
+            }
+            .login-container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+    <div class="container-fluid">
+        <div class="row vh-100">
+
+            <!-- Left Branding Section -->
+            <div class="col-md-6 login-left d-flex align-items-center">
+                <div class="login-branding">
+                    <div class="branding-content">
+                        <i class="fas fa-calendar-check brand-icon"></i>
+                        <h2 class="brand-title">Event Facilitation System</h2>
+                        <p class="brand-subtitle">Register to manage & coordinate events easily.</p>
+
+                        <div class="feature-list">
+                            <div class="feature-item"><i class="fas fa-check-circle"></i> Manage participants</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i> Coordinator dashboard</div>
+                            <div class="feature-item"><i class="fas fa-check-circle"></i> Track event updates</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Registration Form -->
+            <div class="col-md-6 login-right d-flex align-items-center justify-content-center">
+
+                <div class="login-container">
+                    <h2 class="login-title text-center mb-4">Register</h2>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Full Name -->
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" name="fullname" class="form-control" placeholder="Enter full name" required>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" name="email" class="form-control" placeholder="Enter email" required>
+                            </div>
+                        </div>
+
+                        <!-- Role -->
+                        <div class="mb-3">
+                            <label class="form-label">Select Role</label>
+                            <select name="role" class="form-select" required>
+                                <option value="">Select role</option>
+                                <option value="Parent">Parent</option>
+                                <option value="Teacher">Teacher</option>
+                                <option value="Student">Student</option>
+                            </select>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" name="cpassword" class="form-control" placeholder="Confirm password" required>
+                            </div>
+                        </div>
+
+                        <!-- Button -->
+                        <button type="submit" class="btn btn-primary w-100">Register</button>
+
+                        <!-- Login Link -->
+                        <p class="text-center mt-3">
+                            Already have an account?
+                            <a href="{% url 'login' %}">Login</a>
+                        </p>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

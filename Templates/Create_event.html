@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block title %}Create Event - Admin{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Admin Sidebar -->
+    <div class="col-md-3 d-none d-md-block">
+        <div class="list-group shadow-sm border-0 rounded-4">
+            <a href="{% url 'admin_dashboard' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-tachometer-alt me-2"></i> Admin Panel
+            </a>
+            <a href="{% url 'admin_manage' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-calendar-alt me-2"></i> Manage Events
+            </a>
+            <a href="{% url 'venue_allocation' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-building me-2"></i> Venues
+            </a>
+            <a href="{% url 'resource_allocation' %}" class="list-group-item list-group-item-action">
+                <i class="fas fa-cogs me-2"></i> Resources
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Form -->
+    <div class="col-md-9">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-header bg-primary text-white border-bottom-0 py-3 px-4 rounded-top-4">
+                <h4 class="mb-0 fw-bold"><i class="fas fa-plus-circle me-2"></i>Create New Event</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- Basic Info -->
+                    <h5 class="text-primary mb-3 border-bottom pb-2">Basic Information</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Event Name *</label>
+                            <input type="text" name="event_name" class="form-control" placeholder="Enter event name"
+                                required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Event Type *</label>
+                            <select name="event_type" class="form-select" required>
+                                <option value="">Select Type</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="seminar">Seminar</option>
+                                <option value="cultural">Cultural Fest</option>
+                                <option value="sports">Sports Event</option>
+                                <option value="club">Club Event</option>
+                                <option value="exam">Exam Related</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold small">Description / Equipment</label>
+                            <textarea name="equipment_needed" class="form-control" rows="2"
+                                placeholder="Describe requirements..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Details -->
+                    <h5 class="text-primary mb-3 border-bottom pb-2">Details</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Organizing Department *</label>
+                            <input type="text" name="organizing_department" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Coordinator *</label>
+                            <input type="text" name="coordinators" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small">Date *</label>
+                            <input type="date" name="event_date" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small">Start Time *</label>
+                            <input type="time" name="event_time" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small">Duration (Hrs)</label>
+                            <input type="text" name="duration" class="form-control" placeholder="e.g. 2">
+                        </div>
+                    </div>
+
+                    <!-- Logistics -->
+                    <h5 class="text-primary mb-3 border-bottom pb-2">Logistics</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Venue *</label>
+                            <input type="text" name="venue" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Target Audience *</label>
+                            <select name="participant_groups" class="form-select" required>
+                                <option value="">Select Group</option>
+                                <option value="students">Students</option>
+                                <option value="teachers">Teachers</option>
+                                <option value="parents">Parents</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small">Registration Required?</label>
+                            <select name="registration_required" class="form-select">
+                                <option value="False">No</option>
+                                <option value="True">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary me-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-bold">Create Event</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
